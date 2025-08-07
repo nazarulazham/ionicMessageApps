@@ -1,0 +1,7 @@
+{
+  "name": "QubeApps",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
