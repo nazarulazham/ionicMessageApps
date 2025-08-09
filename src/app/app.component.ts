@@ -6,6 +6,23 @@ import { Component } from '@angular/core';
   styleUrls: ['app.component.scss'],
   standalone: false,
 })
+// src/app/app.component.ts
+
 export class AppComponent {
-  constructor() {}
+  constructor() {
+    const deviceId = this.getOrCreateDeviceId();
+    console.log('Device ID:', deviceId);
+  }
+
+  private getOrCreateDeviceId(): string {
+    let id = localStorage.getItem('deviceId');
+
+    if (!id) {
+      id = crypto.randomUUID();
+      localStorage.setItem('deviceId', id);
+    }
+
+    return id;
+  }
 }
+

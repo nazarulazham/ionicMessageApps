@@ -3,7 +3,17 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  firebase: {
+    apiKey: "AIzaSyC4BG7B9jYvjY4DqLWQditNFuLWrthoggQ",
+  authDomain: "qubeapps-47b06.firebaseapp.com",
+  projectId: "qubeapps-47b06",
+  storageBucket: "qubeapps-47b06.firebasestorage.app",
+  messagingSenderId: "525047008907",
+  appId: "1:525047008907:web:a933f560004367f0120e8e",
+  measurementId: "G-1TFCXJSK6D",
+  databaseURL: 'https://qubeapps-47b06-default-rtdb.asia-southeast1.firebasedatabase.app'
+  }
 };
 
 /*

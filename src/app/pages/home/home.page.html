@@ -1,0 +1,62 @@
+<div [class.role-main]="isMainDevice" [class.role-sub]="!isMainDevice" class="home-root">
+
+  <header class="header">
+    <h1>Device ID: {{ deviceId }}</h1>
+    <p *ngIf="isMainDevice" class="role-label main-label">Role: Main Device</p>
+    <p *ngIf="!isMainDevice" class="role-label sub-label">Role: Sub Device</p>
+  </header>
+
+  <section class="connected-subs" *ngIf="isMainDevice">
+    <h2>Connected Sub Devices</h2>
+    <ul>
+      <li *ngFor="let sub of connectedSubs" class="sub-item">
+        <span>{{ sub }}</span>
+        <button class="remove-btn" (click)="removeSub(sub)">Remove</button>
+      </li>
+    </ul>
+    <hr />
+  </section>
+
+  <section *ngIf="!isMainDevice && currentMainId" class="connected-main">
+    <h2>Connected to Main Device</h2>
+    <p class="main-id">{{ currentMainId }}</p>
+    <button class="disconnect-btn" (click)="disconnectAsSub()">Disconnect</button>
+    <hr />
+  </section>
+
+  <section *ngIf="!isMainDevice && !currentMainId" class="connect-main-form">
+    <h2>Connect to Main Device</h2>
+    <input
+      type="text"
+      placeholder="Enter Main Device ID"
+      [(ngModel)]="mainIdInput"
+      aria-label="Main Device ID"
+    />
+    <button (click)="connectAsSub()">Connect</button>
+    <hr />
+  </section>
+
+  <section class="chat-container" role="log" aria-live="polite" aria-relevant="additions">
+    <div *ngFor="let msg of messages" class="chat-message" [ngClass]="{'from-main': msg.senderRole === 'main', 'from-sub': msg.senderRole !== 'main'}">
+      <span class="sender">{{ msg.senderRole || 'sub' }} ({{ msg.senderId }}):</span>
+      <span class="message-text">{{ msg.text }}</span>
+      <span class="timestamp">{{ msg.timestamp | date:'shortTime' }}</span>
+    </div>
+  </section>
+
+  <section class="message-input-container">
+    <input
+      type="text"
+      placeholder="Type your message..."
+      [(ngModel)]="newMessage"
+      (keyup.enter)="send()"
+      aria-label="Message input"
+    />
+    <button (click)="send()" [disabled]="!newMessage.trim()">Send</button>
+  </section>
+
+  <section *ngIf="isMainDevice" class="main-actions">
+    <button (click)="removeAllSubs()" class="danger-btn">Remove All Subs</button>
+  </section>
+
+</div>
